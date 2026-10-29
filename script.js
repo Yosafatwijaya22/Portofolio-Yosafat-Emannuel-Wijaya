@@ -1,73 +1,72 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    const backToTopBtn = document.getElementById("backToTop");
 
-    // 1. Mobile Menu Toggle
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        // Simple animation for hamburger
-        hamburger.classList.toggle('toggle');
-    });
-
-    // Close menu when a link is clicked
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-        });
-    });
-
-    // 2. Scroll Reveal Animation
-    const revealElements = document.querySelectorAll('.reveal, .project-card, .timeline-item');
-
-    const revealOnScroll = () => {
-        const triggerBottom = window.innerHeight * 0.85;
-
-        revealElements.forEach(el => {
-            const elementTop = el.getBoundingClientRect().top;
-            if (elementTop < triggerBottom) {
-                el.classList.add('active');
-            }
-        });
+    const closeMenu = () => {
+        navLinks?.classList.remove("active");
+        hamburger?.classList.remove("toggle");
+        hamburger?.setAttribute("aria-expanded", "false");
+        hamburger?.setAttribute("aria-label", "Open navigation menu");
     };
 
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll(); // Trigger once on load
-
-    // 3. Active Link on Scroll
-    const sections = document.querySelectorAll('section');
-    const navItems = document.querySelectorAll('.nav-links a');
-
-    window.addEventListener('scroll', () => {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (pageYOffset >= (sectionTop - 100)) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navItems.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('href').includes(current)) {
-                item.classList.add('active');
-            }
-        });
+    hamburger?.addEventListener("click", () => {
+        const isOpen = navLinks?.classList.toggle("active") ?? false;
+        hamburger.classList.toggle("toggle", isOpen);
+        hamburger.setAttribute("aria-expanded", String(isOpen));
+        hamburger.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
     });
 
-    // 4. Back to Top Button
-    const backToTopBtn = document.getElementById('backToTop');
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+    });
 
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) {
-            backToTopBtn.style.display = "block";
-        } else {
-            backToTopBtn.style.display = "none";
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+    });
+
+    const revealElements = document.querySelectorAll(".reveal, .project-card, .timeline-item");
+
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach((element) => revealObserver.observe(element));
+    } else {
+        revealElements.forEach((element) => element.classList.add("active"));
+    }
+
+    const sections = [...document.querySelectorAll("section[id]")];
+    const navItems = [...document.querySelectorAll(".nav-links a")];
+
+    const updateActiveLink = () => {
+        const currentSection = sections.reduce((current, section) => {
+            return section.getBoundingClientRect().top <= 130 ? section : current;
+        }, sections[0]);
+
+        navItems.forEach((item) => {
+            const isActive = item.getAttribute("href") === "#" + currentSection?.id;
+            item.classList.toggle("active", isActive);
+            if (isActive) item.setAttribute("aria-current", "location");
+            else item.removeAttribute("aria-current");
+        });
+
+        if (backToTopBtn) {
+            backToTopBtn.style.display = window.scrollY > 300 ? "grid" : "none";
         }
-    });
+    };
 
-    backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.addEventListener("scroll", updateActiveLink, { passive: true });
+    window.addEventListener("resize", updateActiveLink);
+    updateActiveLink();
+
+    backToTopBtn?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
     });
 });

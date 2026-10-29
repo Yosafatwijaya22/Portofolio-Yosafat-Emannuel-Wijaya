@@ -19,7 +19,7 @@
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -28,7 +28,7 @@
     <nav class="navbar">
         <div class="container">
             <a href="#" class="logo">YW.</a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-navigation">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -36,11 +36,11 @@
                 <li><a href="#data-projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="hamburger">
+            <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -48,7 +48,7 @@
     <section id="home" class="hero section">
         <div class="container hero-wrapper">
             <div class="hero-content">
-                <span class="label">JUNIOR DATA ANALYST</span>
+                <span class="label">DATA ANALYST / PROJECT MONITORING</span>
                 <h1>Turning Data Into <span class="highlight">Clear Insights.</span></h1>
                 <p>Junior Data Analyst with hands-on experience in data entry, data processing, validation, analysis,
                     reporting, and project monitoring.</p>
@@ -63,7 +63,7 @@
             </div>
             <div class="hero-image">
                 <div class="image-placeholder main-photo">
-                    <img src="image\foto yosafat.jpg" alt="Yosafat Emannuel Wijaya">
+                    <img src="image/foto yosafat.jpg" alt="Yosafat Emannuel Wijaya">
                 </div>
                 <div class="floating-card">
                     <p>Data Analyst</p>
@@ -243,8 +243,7 @@
                 <!-- Project 1 -->
                 <div class="project-card reveal">
                     <div class="image-placeholder project-img">
-                        <p>PROJECT SCREENSHOT 01<br><small><img src="image\ecommerce sales.png"
-                                    alt="E-Commerce Sales Analysis"></small></p>
+                        <img src="image/ecommerce sales.png" alt="E-Commerce Sales Analysis">
                         <!-- <img src="images/data-project-01.png" alt="E-Commerce Sales Analysis"> -->
                     </div>
                     <div class="project-info">
@@ -294,7 +293,7 @@
             <div class="project-grid mini">
                 <div class="project-card reveal">
                     <div class="project-img">
-                        <img src="image\toko alimka.png" alt="E-Commerce Sales Analysis">
+                        <img src="image/toko alimka.png" alt="E-Commerce Sales Analysis">
                     </div>
                     <div class="project-info">
                         <h3>Toko Alimka</h3>
@@ -307,7 +306,7 @@
                 </div>
                 <div class="project-card reveal">
                     <div class="project-img">
-                        <img src="image\flash cellular.png" alt="Flash Cellular">
+                        <img src="image/flash cellular.png" alt="Flash Cellular">
                     </div>
                     <div class="project-info">
                         <h3>Flash Cellular</h3>
@@ -378,7 +377,7 @@
         </div>
     </footer>
 
-    <button id="backToTop">↑</button>
+    <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>
 </body>
