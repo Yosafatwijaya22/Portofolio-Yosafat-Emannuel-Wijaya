@@ -377,6 +377,33 @@
         </div>
     </footer>
 
+    <!-- Persona 5 BGM Player -->
+    <aside class="p5-audio-player" id="p5AudioPlayer" aria-label="Persona 5 Music Player">
+        <div class="p5-player-header">
+            <span class="p5-badge">TAKE YOUR TIME</span>
+            <div class="p5-equalizer" id="p5Equalizer" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="p5-player-body">
+            <button type="button" class="p5-play-btn" id="p5PlayBtn" aria-label="Play Persona 5 Background Music">
+                <span class="p5-btn-icon" id="p5BtnIcon">▶</span>
+                <span class="p5-btn-text" id="p5BtnText">PLAY BGM</span>
+            </button>
+            <div class="p5-track-info">
+                <span class="p5-track-title">Beneath the Mask</span>
+                <span class="p5-track-artist">Persona 5 OST</span>
+            </div>
+        </div>
+        <div class="p5-player-controls">
+            <label for="p5Volume" class="sr-only">BGM Volume</label>
+            <input type="range" id="p5Volume" min="0" max="1" step="0.05" value="0.35" aria-label="Music volume">
+            <span class="p5-vol-label" id="p5VolLabel">35%</span>
+        </div>
+        <audio id="p5BgmAudio" src="audio/bgm.mp3" loop preload="metadata"></audio>
+        <audio id="p5SfxAudio" src="audio/select.mp3" preload="auto"></audio>
+    </aside>
+
     <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>

@@ -1173,6 +1173,192 @@ p {
     }
 }
 
+/* ==========================================================================
+   Persona 5 Audio Player
+   ========================================================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.p5-audio-player {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 999;
+    background: var(--ink);
+    color: var(--white);
+    padding: 10px 14px;
+    border-left: 5px solid var(--red);
+    border-bottom: 3px solid var(--yellow);
+    box-shadow: 6px 6px 0 rgba(229, 9, 24, 0.45), 0 10px 25px rgba(0, 0, 0, 0.5);
+    transform: skew(-6deg);
+    transition: transform var(--transition), box-shadow var(--transition);
+    width: 250px;
+    font-family: "Barlow Condensed", sans-serif;
+    user-select: none;
+}
+
+.p5-audio-player:hover {
+    transform: skew(-6deg) translateY(-2px);
+    box-shadow: 8px 8px 0 rgba(229, 9, 24, 0.7), 0 14px 28px rgba(0, 0, 0, 0.6);
+}
+
+.p5-audio-player > * {
+    transform: skew(6deg);
+}
+
+.p5-player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.p5-badge {
+    background: var(--red);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 1px 6px;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.p5-equalizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 12px;
+}
+
+.p5-equalizer span {
+    display: block;
+    width: 3px;
+    height: 3px;
+    background: var(--yellow);
+    transition: height 150ms ease;
+}
+
+.p5-equalizer.playing span:nth-child(1) {
+    animation: p5EquBar 0.6s infinite alternate ease-in-out;
+}
+.p5-equalizer.playing span:nth-child(2) {
+    animation: p5EquBar 0.8s infinite alternate 0.2s ease-in-out;
+}
+.p5-equalizer.playing span:nth-child(3) {
+    animation: p5EquBar 0.5s infinite alternate 0.4s ease-in-out;
+}
+.p5-equalizer.playing span:nth-child(4) {
+    animation: p5EquBar 0.7s infinite alternate 0.1s ease-in-out;
+}
+
+@keyframes p5EquBar {
+    0% { height: 3px; }
+    100% { height: 12px; }
+}
+
+.p5-player-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.p5-play-btn {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink-soft);
+    transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease, color 150ms ease;
+}
+
+.p5-play-btn:hover {
+    background: var(--white);
+    color: var(--red);
+    box-shadow: 3px 3px 0 var(--yellow);
+}
+
+.p5-play-btn:active {
+    transform: translateY(1px);
+    box-shadow: 1px 1px 0 var(--yellow);
+}
+
+.p5-track-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.p5-track-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.p5-track-artist {
+    font-size: 11px;
+    color: var(--yellow);
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+}
+
+.p5-player-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.p5-player-controls input[type="range"] {
+    flex: 1;
+    accent-color: var(--red);
+    height: 4px;
+    cursor: pointer;
+}
+
+.p5-vol-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: "Inter", sans-serif;
+    min-width: 26px;
+    text-align: right;
+}
+
+@media (max-width: 600px) {
+    .p5-audio-player {
+        left: 12px;
+        bottom: 12px;
+        width: 215px;
+        padding: 8px 10px;
+    }
+
+    .p5-track-title {
+        font-size: 12px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
