@@ -1510,3 +1510,29 @@ p {
     .featured-actions .btn { width: 100%; text-align: center; }
     .featured-results { gap: 9px; }
 }
+
+/* Shared interactive portfolio demo */
+.curve-demo { width:100%; color:#15131a; background:white; padding:clamp(10px,1.5vw,20px); font: 500 13px/1.4 Inter, sans-serif; text-align:left; }
+.sc-title,.sc-tools,.sc-date {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc-title {justify-content:space-between}
+.sc-title strong {font:800 25px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+.sc-title span {background:var(--yellow);padding:4px 8px;font-size:11px;font-weight:800;text-transform:uppercase}
+.sc-period,.curve-demo .sc-tip {color:#555463;font-size:12px;line-height:1.5;margin:8px 0 0}
+.sc-stats {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px}
+.sc-stats div {background:#f3f5ff;border-top:3px solid;padding:7px 9px;color:#3158ce}
+.sc-stats div:nth-child(2) {background:#edf9f6;color:#007961}
+.sc-stats div:last-child {background:#fff1f2;color:#ad1228}
+.sc-stats b {display:block;font-size:24px;line-height:1.2}
+.sc-tools button {font:inherit;font-weight:700;color:#15131a;border:1px solid #ccc;background:white;padding:7px;cursor:pointer}
+.sc-tools button:first-child::before,.sc-tools button:nth-child(2)::before {content:"";display:inline-block;width:13px;border-top:3px dashed #3158ce;vertical-align:middle;margin-right:5px}
+.sc-tools button:nth-child(2)::before {border-top:3px solid #007961}
+.sc-tools button[aria-pressed=false] {text-decoration:line-through;color:#666}
+.sc-tools button:last-child {margin-left:auto;color:white;background:#18161c;border-color:#18161c}
+.sc-tools button:hover {border-color:var(--red)}
+.sc-plot {position:relative;margin:6px 0}
+.sc-plot svg {display:block;width:100%;height:212px;cursor:crosshair;touch-action:pan-y;fill:#555463;font-size:11px}
+.sc-plot output {position:absolute;pointer-events:none;background:#15131af5;color:white;padding:6px 9px;font-size:12px;max-width:100%;border-left:4px solid var(--yellow)}
+.sc-date strong {min-width:108px}
+.sc-date input {accent-color:#c30020;flex:1;min-width:80px;height:28px;cursor:pointer}
+.curve-demo :focus-visible {outline:3px solid #c50020;outline-offset:2px}
+@media(max-width:420px){.sc-tools{gap:4px;font-size:12px}.sc-tools button{padding:8px 4px}.sc-stats div{padding:6px;font-size:12px}}

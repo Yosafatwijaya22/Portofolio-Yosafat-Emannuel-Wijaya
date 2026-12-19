@@ -17,7 +17,7 @@
     <meta property="og:type" content="website">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=curve1">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -176,9 +176,9 @@
                 <div class="timeline-item reveal">
                     <div class="timeline-date">June 2026 – Present</div>
                     <div class="timeline-content">
-                        <h3>Personal Assistant – Data / Project Monitoring</h3>
+                        <h3>Data Analyst Kurva S</h3>
                         <h4>PT. Wonghang Bersaudara</h4>
-                        <span class="highlight-tag">Data Analyst + Kurva S</span>
+                        <span class="highlight-tag">Production Monitoring</span>
                         <ul>
                             <li>Monitor and update project progress using Kurva S.</li>
                             <li>Evaluate target versus actual project progress.</li>
@@ -266,8 +266,9 @@
             <h2 class="section-title">Data Analyst Projects</h2>
             <article class="project-card featured-project reveal">
                 <div class="featured-shot">
-                    <img src="image/whb-scurve-demo.png" alt="Interactive S-curve component comparing 86% planned and 69% actual progress using simulated data" loading="lazy" width="1160" height="770">
-                    <span class="shot-caption">S-Curve component preview · Simulation data</span>
+                    <div class="curve-demo" role="group" aria-label="Interactive S-curve with simulated data">
+                        <img src="image/whb-scurve-demo.png" alt="Simulated progress at cut-off, 86% planned and 69% actual">
+                    </div>
                 </div>
                 <div class="project-info featured-info">
                     <span class="featured-label">WHB × AKARSA / Featured Project</span>
@@ -393,6 +394,7 @@
     <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>
+    <script src="curve-demo.js"></script>
 </body>
 
 </html>

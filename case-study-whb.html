@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Production Monitoring &amp; S-Curve Web App | Yosafat Emannuel Wijaya</title>
     <meta name="description" content="A case study on a manufacturing production monitoring web application by Yosafat Emannuel Wijaya, Data Analyst and S-Curve.">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=curve1">
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="case-page">
@@ -37,8 +37,9 @@
                     </div>
                 </div>
                 <figure class="case-preview">
-                    <a href="image/whb-scurve-demo.png" aria-label="Open full-size simulated S-curve preview"><img src="image/whb-scurve-demo.png" alt="Interactive progress chart showing 86% planned, 69% actual and a 17 percentage point shortfall using synthetic demo data" width="1160" height="770"></a>
-                    <figcaption>Actual chart component rendered with synthetic demonstration data. Dates, order IDs and quantities are illustrative.</figcaption>
+                    <div class="curve-demo" role="group" aria-label="Interactive S-curve with simulated data">
+                        <img src="image/whb-scurve-demo.png" alt="Simulated progress at cut-off, 86% planned and 69% actual">
+                    </div>
                 </figure>
             </div>
         </section>
@@ -97,5 +98,6 @@
     <footer class="footer"><div class="container"><p>&copy; 2026 Yosafat Emannuel Wijaya. All rights reserved.</p></div></footer>
     <button id="backToTop" type="button" aria-label="Back to top">↑</button>
     <script src="script.js"></script>
+    <script src="curve-demo.js"></script>
 </body>
 </html>
