@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yosafat Emannuel Wijaya | Junior Data Analyst & Data Entry</title>
+    <title>Yosafat Emannuel Wijaya | Data Analyst & S-Curve Monitoring</title>
     <meta name="description"
-        content="Portfolio of Yosafat Emannuel Wijaya, Junior Data Analyst with experience in Data Entry, Data Processing, Data Validation, Data Analysis, Reporting, Project Monitoring, SQL, Excel, Power BI, and Python.">
+        content="Portfolio of Yosafat Emannuel Wijaya, Data Analyst specializing in production data, S-curve monitoring, reporting, and web application development.">
     <meta name="keywords"
         content="Junior Data Analyst, Data Entry, Data Processing, SQL, Power BI, Excel, Project Monitoring, Jakarta, Indonesia">
 
@@ -48,18 +48,42 @@
     <section id="home" class="hero section">
         <div class="container hero-wrapper">
             <div class="hero-content">
-                <span class="label">DATA ANALYST / PROJECT MONITORING</span>
+                <span class="label">DATA ANALYST / S-CURVE MONITORING</span>
                 <h1>Turning Data Into <span class="highlight">Clear Insights.</span></h1>
-                <p>Junior Data Analyst with hands-on experience in data entry, data processing, validation, analysis,
-                    reporting, and project monitoring.</p>
-                <p class="sub-text">I combine analytical thinking, attention to detail, and fast & accurate data
-                    handling to turn raw information into structured and useful insights.</p>
+                <p>Data Analyst with hands-on experience in production data entry, validation, reporting, and S-curve project monitoring.</p>
+                <p class="sub-text">I turn daily production updates into usable information, from clean datasets and operational reports to a web application that supports S-curve tracking.</p>
                 <div class="hero-btns">
                     <a href="#data-projects" class="btn btn-primary">View My Projects</a>
                     <a href="https://drive.google.com/file/d/1yV7VaVH7FiPAkn0WtmuEpJ6qbZMMmGCr/view?usp=sharing"
                         target="_blank" class="btn btn-secondary">My Resume</a>
                     <a href="#contact" class="btn btn-outline">Let's Connect</a>
                 </div>
+                <!-- Optional music player -->
+                <details class="p5-audio-player" id="p5AudioPlayer" aria-label="Music player">
+                    <summary class="p5-player-header">
+                        <span class="p5-badge">Music Controls</span>
+                        <div class="p5-equalizer" id="p5Equalizer" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </summary>
+                    <div class="p5-player-body">
+                        <button type="button" class="p5-play-btn" id="p5PlayBtn" aria-label="Play Persona 5 Background Music">
+                            <span class="p5-btn-icon" id="p5BtnIcon">▶</span>
+                            <span class="p5-btn-text" id="p5BtnText">PLAY BGM</span>
+                        </button>
+                        <div class="p5-track-info">
+                            <span class="p5-track-title">Beneath the Mask</span>
+                            <span class="p5-track-artist">Persona 5 OST</span>
+                        </div>
+                    </div>
+                    <div class="p5-player-controls">
+                        <label for="p5Volume" class="sr-only">BGM Volume</label>
+                        <input type="range" id="p5Volume" min="0" max="1" step="0.05" value="0.35" aria-label="Music volume">
+                        <span class="p5-vol-label" id="p5VolLabel">35%</span>
+                    </div>
+                    <audio id="p5BgmAudio" src="audio/bgm.mp3" loop preload="metadata"></audio>
+                    <audio id="p5SfxAudio" src="audio/select.mp3" preload="auto"></audio>
+                </details>
             </div>
             <div class="hero-image">
                 <div class="image-placeholder main-photo">
@@ -68,7 +92,7 @@
                 <div class="floating-card">
                     <p>Data Analyst</p>
                     <p>Data Entry</p>
-                    <p>Data Processing</p>
+                    <p>S-Curve Monitoring</p>
                 </div>
             </div>
         </div>
@@ -135,7 +159,7 @@
                 <div class="skill-category">
                     <h3>Web / Supporting</h3>
                     <div class="tags">
-                        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap 5</span>
+                        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Google Apps Script</span><span>Google Sheets</span><span>Bootstrap 5</span>
                         <span>WordPress</span><span>SEO</span><span>Figma</span>
                     </div>
                 </div>
@@ -154,11 +178,12 @@
                     <div class="timeline-content">
                         <h3>Personal Assistant – Data / Project Monitoring</h3>
                         <h4>PT. Wonghang Bersaudara</h4>
-                        <span class="highlight-tag">Project Monitoring & Reporting</span>
+                        <span class="highlight-tag">Data Analyst + Kurva S</span>
                         <ul>
                             <li>Monitor and update project progress using Kurva S.</li>
                             <li>Evaluate target versus actual project progress.</li>
-                            <li>Collect, validate, and present project data.</li>
+                            <li>Input, validate, and organize daily production data for S-curve monitoring across WHB and AKARSA.</li>
+                            <li>Initiated, designed, and built a production monitoring web application to connect daily production updates with project progress reporting.</li>
                             <li>Support operational reporting for COO Textile.</li>
                             <li>Coordinate across teams to maintain complete, accurate, and organized project
                                 administration data.</li>
@@ -239,48 +264,35 @@
     <section id="data-projects" class="section">
         <div class="container">
             <h2 class="section-title">Data Analyst Projects</h2>
-            <div class="project-grid">
-                <!-- Project 1 -->
-                <div class="project-card reveal">
-                    <div class="image-placeholder project-img">
-                        <img src="image/ecommerce sales.png" alt="E-Commerce Sales Analysis">
-                        <!-- <img src="images/data-project-01.png" alt="E-Commerce Sales Analysis"> -->
+            <article class="project-card featured-project reveal">
+                <div class="featured-shot">
+                    <img src="image/whb-scurve-demo.png" alt="Interactive S-curve component comparing 86% planned and 69% actual progress using simulated data" loading="lazy" width="1160" height="770">
+                    <span class="shot-caption">S-Curve component preview · Simulation data</span>
+                </div>
+                <div class="project-info featured-info">
+                    <span class="featured-label">WHB × AKARSA / Featured Project</span>
+                    <h3>Production Monitoring &amp; S-Curve Web App</h3>
+                    <p>I built a web application to streamline daily updates from Production Admin and translate validated progress records into S-curve reporting for manufacturing projects.</p>
+                    <div class="featured-results"><strong>25.5%</strong><span>smaller initial PM data response in a controlled simulation</span></div>
+                    <div class="project-tags"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Data Validation</span><span>S-Curve</span></div>
+                    <div class="featured-actions">
+                        <a href="case-study-whb.html" class="btn btn-primary">View Case Study →</a>
+                        <a href="documents/WHB-AKARSA-Production-Monitoring-Case-Study.docx" class="btn-text" download>Download Word</a>
+                    </div>
+                </div>
+            </article>
+            <div class="project-grid secondary-project-grid">
+                <article class="project-card secondary-project reveal">
+                    <div class="project-img">
+                        <img src="image/ecommerce sales.png" alt="E-Commerce Sales Analysis" loading="lazy">
                     </div>
                     <div class="project-info">
                         <h3>E-Commerce Sales Analysis</h3>
-                        <p>An e-commerce sales analysis project focused on transforming sales data into structured
-                            information for analysis and business insights.</p>
-                        <div class="project-tags">
-                            <span>Data Analysis</span><span>Visualization</span><span>KPI</span>
-                        </div>
-                        <a href="https://github.com/Yosafatwijaya22/ecommerce-sales-analysis" target="_blank"
-                            class="btn-text">View on GitHub →</a>
+                        <p>An e-commerce sales analysis project focused on transforming sales data into structured information for analysis and business insights.</p>
+                        <div class="project-tags"><span>Data Analysis</span><span>Visualization</span><span>KPI</span></div>
+                        <a href="https://github.com/Yosafatwijaya22/ecommerce-sales-analysis" target="_blank" rel="noopener noreferrer" class="btn-text">View on GitHub →</a>
                     </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="project-card reveal">
-                    <div class="image-placeholder project-img">
-                        <p>PROJECT SCREENSHOT 02<br><small>REPLACE IMAGE HERE</small></p>
-                    </div>
-                    <div class="project-info">
-                        <h3>Data Analyst Project 02</h3>
-                        <p>Project details will be added.</p>
-                        <p><small><b>Tools:</b> [ Add Tools ]<br><b>Analysis:</b> [ Add Analysis ]</small></p>
-                        <a href="#" class="btn-text">Coming Soon →</a>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="project-card reveal">
-                    <div class="image-placeholder project-img">
-                        <p>PROJECT SCREENSHOT 03<br><small>REPLACE IMAGE HERE</small></p>
-                    </div>
-                    <div class="project-info">
-                        <h3>Data Analyst Project 03</h3>
-                        <p>Project details will be added.</p>
-                        <p><small><b>Tools:</b> [ Add Tools ]<br><b>Analysis:</b> [ Add Analysis ]</small></p>
-                        <a href="#" class="btn-text">Coming Soon →</a>
-                    </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
@@ -373,36 +385,10 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 Yosafat Emannuel Wijaya. All rights reserved.</p>
+            <p>&copy; 2026 Yosafat Emannuel Wijaya. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Persona 5 BGM Player -->
-    <aside class="p5-audio-player" id="p5AudioPlayer" aria-label="Persona 5 Music Player">
-        <div class="p5-player-header">
-            <span class="p5-badge">TAKE YOUR TIME</span>
-            <div class="p5-equalizer" id="p5Equalizer" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-            </div>
-        </div>
-        <div class="p5-player-body">
-            <button type="button" class="p5-play-btn" id="p5PlayBtn" aria-label="Play Persona 5 Background Music">
-                <span class="p5-btn-icon" id="p5BtnIcon">▶</span>
-                <span class="p5-btn-text" id="p5BtnText">PLAY BGM</span>
-            </button>
-            <div class="p5-track-info">
-                <span class="p5-track-title">Beneath the Mask</span>
-                <span class="p5-track-artist">Persona 5 OST</span>
-            </div>
-        </div>
-        <div class="p5-player-controls">
-            <label for="p5Volume" class="sr-only">BGM Volume</label>
-            <input type="range" id="p5Volume" min="0" max="1" step="0.05" value="0.35" aria-label="Music volume">
-            <span class="p5-vol-label" id="p5VolLabel">35%</span>
-        </div>
-        <audio id="p5BgmAudio" src="audio/bgm.mp3" loop preload="metadata"></audio>
-        <audio id="p5SfxAudio" src="audio/select.mp3" preload="auto"></audio>
-    </aside>
 
     <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 

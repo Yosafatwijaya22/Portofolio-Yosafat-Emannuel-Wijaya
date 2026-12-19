@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Production Monitoring &amp; S-Curve Web App | Yosafat Emannuel Wijaya</title>
+    <meta name="description" content="A case study on a manufacturing production monitoring web application by Yosafat Emannuel Wijaya, Data Analyst and S-Curve.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="case-page">
+    <nav class="navbar" aria-label="Case study navigation">
+        <div class="container">
+            <a href="index.html#home" class="logo" aria-label="Yosafat portfolio home">YW.</a>
+            <ul class="nav-links" id="primary-navigation">
+                <li><a href="index.html#data-projects">← Portfolio</a></li>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#workflow">Workflow</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#results">Results</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <main>
+        <section id="overview" class="case-hero">
+            <div class="container case-hero-grid">
+                <div>
+                    <span class="case-kicker">CASE STUDY / WHB × AKARSA</span>
+                    <h1>From daily data to <span>S-curve progress</span></h1>
+                    <p class="case-lead">Production Monitoring &amp; S-Curve Web Application</p>
+                    <p class="case-hero-description">An internal manufacturing monitoring tool I initiated and built to help S-Curve analysts collect daily updates from Production Admin and convert validated records into cumulative actual progress.</p>
+                    <div class="case-meta"><span><strong>My role</strong>Data Analyst + Kurva S</span><span><strong>Project</strong>Manufacturing / 2026</span></div>
+                    <div class="case-actions">
+                        <a href="documents/WHB-AKARSA-Production-Monitoring-Case-Study.docx" class="btn case-download" download>Download Case Study (Word) ↓</a>
+                        <a href="#results" class="case-link">View measured results ↓</a>
+                    </div>
+                </div>
+                <figure class="case-preview">
+                    <a href="image/whb-scurve-demo.png" aria-label="Open full-size simulated S-curve preview"><img src="image/whb-scurve-demo.png" alt="Interactive progress chart showing 86% planned, 69% actual and a 17 percentage point shortfall using synthetic demo data" width="1160" height="770"></a>
+                    <figcaption>Actual chart component rendered with synthetic demonstration data. Dates, order IDs and quantities are illustrative.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="case-section" id="context">
+            <div class="container case-two-col">
+                <div><h2 class="case-heading">The challenge</h2><p>Daily production progress needed to be collected from Production Admin, organized by PWO, item and stage, and checked before it could support S-curve analysis. Missing updates or inconsistent quantities made it harder to establish which stage had progressed and which records still required correction.</p></div>
+                <div><h2 class="case-heading">My contribution</h2><p>As a Data Analyst + Kurva S at WHB and AKARSA, I input, organize, check and reconcile production information used for project monitoring. I initiated, designed and built the web application myself to solve this operational need, using AI-assisted development for implementation, debugging, iteration and testing.</p><p>I also use the application to review actual progress, identify data gaps and maintain reporting consistency.</p></div>
+            </div>
+        </section>
+        <section id="workflow" class="case-section case-dark">
+            <div class="container">
+                <h2 class="case-heading">From production entry to reporting</h2>
+                <ol class="case-flow">
+                    <li><strong>Collect</strong><p>Production Admin enters daily Good and Reject quantities by transaction date, PWO, item and production stage.</p></li>
+                    <li><strong>Validate</strong><p>Review quantities, missing entries and corrections. Track the actor, reason and changes with an audit history.</p></li>
+                    <li><strong>Calculate</strong><p>Aggregate valid actual output per active stage and calculate weighted cumulative S-curve progress at the selected cut-off.</p></li>
+                    <li><strong>Monitor</strong><p>Compare plan versus actual and review deviations, stage bottlenecks, completed goods and shipped quantities.</p></li>
+                </ol>
+                <p class="case-note">Progress uses stage-specific targets and weights. Goods completed and shipped are tracked separately from cumulative production-stage output.</p>
+            </div>
+        </section>
+        <section id="features" class="case-section">
+            <div class="container">
+                <h2 class="case-heading">What the application supports</h2>
+                <div class="case-feature-grid">
+                    <article><h3>Daily production logging</h3><p>Updates per PWO, item, stage and transaction date, with searchable selectors and quick review.</p></article>
+                    <article><h3>Interactive S-curve</h3><p>Hover, tap or select a date to inspect planned and actual progress, deviation and status. Reset to the cut-off.</p></article>
+                    <article><h3>Data reconciliation</h3><p>Detect gaps in earlier stages and review Lost Track estimates using shipment evidence, preserving original shipment transactions.</p></article>
+                    <article><h3>Corrections &amp; audit</h3><p>Support controlled quantity adjustments, correction reasons, soft-deleted records and traceable user activity.</p></article>
+                    <article><h3>Stock &amp; exceptions</h3><p>Monitor stock ready to ship, reject quantities, shipment progress and adjustments for losses or replacement production.</p></article>
+                    <article><h3>Role-based reporting</h3><p>Role-appropriate views support Production Admin, project monitoring teams, marketing and management.</p></article>
+                </div>
+                <div class="case-stack"><h3>Technology</h3><div class="project-tags"><span>Google Apps Script</span><span>Google Sheets</span><span>HTML</span><span>CSS</span><span>JavaScript / SVG</span><span>CLASP</span><span>Git</span></div></div>
+            </div>
+        </section>
+        <section id="results" class="case-section case-results">
+            <div class="container">
+                <div class="case-results-header"><h2 class="case-heading">Measured performance improvements</h2><p>Controlled comparison of versions v1.4.114 and v1.4.115. The initial load no longer retrieves review history until it is needed and prioritizes admin issue details before formatting.</p></div>
+                <div class="case-metrics">
+                    <article><strong>25.5%</strong><h3>Smaller initial PM response</h3><p>288,640 bytes → 215,021 bytes</p></article>
+                    <article><strong>5 → 1</strong><h3>Audit and baseline range reads at startup</h3><p>Review history loads on demand.</p></article>
+                    <article><strong>805 → 12</strong><h3>Open issue details prepared for display</h3><p>Priority ordering and aggregate counts verified.</p></article>
+                </div>
+                <p class="case-note">Test fixture used 500 production logs, 1,200 issue records, 140 audit rows and 180 baseline rows. Matching project totals, stage progress, recent logs, stock losses, issue counts and ordering were verified. These are simulation measurements. Live page-load time has not been measured.</p>
+                <p class="case-note">The interactive S-curve update was also tested on desktop and a simulated mobile viewport, including hover, pinned selection, reset and touch.</p>
+            </div>
+        </section>
+        <section id="document" class="case-section case-document">
+            <div class="container case-document-inner">
+                <div><h2 class="case-heading">Project documentation</h2><p>Download an editable summary of the business need, my contributions, data workflow, application capabilities and verified performance measurements.</p></div>
+                <a href="documents/WHB-AKARSA-Production-Monitoring-Case-Study.docx" class="btn btn-primary" download>Download Word ↓</a>
+                <a href="index.html#data-projects" class="btn-text">← Back to Projects</a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container"><p>&copy; 2026 Yosafat Emannuel Wijaya. All rights reserved.</p></div></footer>
+    <button id="backToTop" type="button" aria-label="Back to top">↑</button>
+    <script src="script.js"></script>
+</body>
+</html>
